@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParticleFinder CERN open data</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Seven particles in 100,000 real collisions</h1>
+  <p>These are measurements from the CMS detector at CERN. The program did not know which particles exist. It looked for places where too many pairs of muons have the same mass, and found seven.</p>
+</header>
+
+<main>
+  <section>
+    <div class="controls">
+      <button id="play" type="button">Collect again</button>
+      <label for="amount">Collisions so far <output id="amountText"></output></label>
+      <input id="amount" type="range" min="2" max="5" step="0.01" value="5">
+      <p><strong id="found"></strong> particles discovered</p>
+    </div>
+    <canvas id="chart" role="img" aria-label="Histogram of muon pair masses with seven peaks"></canvas>
+    <p id="read" class="quiet">Point at the chart to read it. Choose a particle below to look closer.</p>
+  </section>
+
+  <nav id="particles" aria-label="Particles"></nav>
+
+  <section class="pair">
+    <figure>
+      <canvas id="event" role="img" aria-label="Two muons flying out of a collision in 3D"></canvas>
+      <figcaption>
+        <span>Collision <b id="which"></b>. Drag to turn it. <i class="plus"></i> positive muon <i class="minus"></i> negative muon</span>
+        <button id="next" type="button">Next collision</button>
+      </figcaption>
+    </figure>
+    <div>
+      <h2 id="name"></h2>
+      <p id="about"></p>
+      <canvas id="zoom" role="img" aria-label="The peak of the chosen particle, enlarged"></canvas>
+      <dl>
+        <div><dt>Measured here</dt><dd id="mass"></dd></div>
+        <div><dt>Official mass</dt><dd id="official"></dd></div>
+        <div><dt>Difference</dt><dd id="difference"></dd></div>
+        <div><dt>Certainty</dt><dd id="sigma"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Weigh something that is gone.</strong> A heavy particle breaks into two muons before anyone can see it. Energy and momentum are never lost, so the two muons tell us its mass.</li>
+      <li><strong>Count.</strong> Ordinary pairs have all kinds of masses. Pairs from the same kind of particle pile up in one place.</li>
+      <li><strong>Compare with the neighbours.</strong> Is there more in the middle than on the left and on the right? How much could be luck?</li>
+      <li><strong>Be strict.</strong> Only a peak above 5 sigma counts. That is the rule physicists use for a discovery.</li>
+    </ol>
+    <p class="quiet">Data: CMS collaboration, Run 2011A, prepared for education by Thomas McCauley, <a href="https://opendata.cern.ch/record/545">CERN Open Data</a>, CC0. These events are meant for learning, not for physics results. This project is not connected with CERN. Python and JavaScript, no libraries.</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
